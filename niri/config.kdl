@@ -199,7 +199,7 @@ layout {
     // You can change how the focus ring looks.
     focus-ring {
         // Uncomment this line to disable the focus ring.
-        off
+        on
 
         // How many logical pixels the ring extends out from the windows.
         width 4
@@ -225,7 +225,7 @@ layout {
         // You can use any CSS linear-gradient tool on the web to set these up.
         // Changing the color space is also supported, check the wiki for more info.
         //
-        //active-gradient from="#80c8ff" to="#c7ff7f" angle=45
+        active-gradient from="#80c8ff" to="#c7ff7f" angle=45
 
         // You can also color the gradient relative to the entire view
         // of the workspace, rather than relative to just the window itself.
@@ -233,6 +233,7 @@ layout {
         //
         //inactive-gradient from="#505050" to="#808080" angle=45 relative-to="workspace-view"
     }
+
 
     // You can also add a border. It's similar to the focus ring, but always visible.
     border {
@@ -275,7 +276,7 @@ layout {
         // window. These will also remove client-side shadows if the window
         // draws any.
         //
-        // draw-behind-window true
+	//draw-behind-window false
 
         // You can change how shadows look. The values below are in logical
         // pixels and match the CSS box-shadow properties.
@@ -305,6 +306,7 @@ layout {
         // bottom 64
     }
 }
+prefer-no-csd
 
 // Add lines like this to spawn processes at startup.
 // Note that running niri as a session supports xdg-desktop-autostart,
@@ -375,9 +377,6 @@ window-rule {
 window-rule {
   match app-id="^kitty$"
   open-on-workspace "terminal"
-  background-effect{
-    blur true
-  }
 }
 window-rule {
   match app-id="^librewolf$"
@@ -391,6 +390,14 @@ window-rule {
     // - Flatpak Firefox (app-id is "org.mozilla.firefox")
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
     open-floating true
+}
+
+window-rule {
+    draw-border-with-background false
+    background-effect{
+	blur true
+    }
+    
 }
 
 // Example: block out two password managers from screen capture.
