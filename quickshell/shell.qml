@@ -101,7 +101,7 @@ ShellRoot {
                     text: {
                         const pct = Math.round(UPower.displayDevice.percentage * 100);
                         const charging = UPower.displayDevice.state === UPowerDeviceState.Charging;
-                        return (charging ? "󱟡 " : pct <= 20? "󱃍 " : "󱟟 ") + pct + "%";
+                        return (charging ? "󱟡 " : pct <= 20? "󱃍 " : pct == 100? "󰂎 " : "󱟟 ") + pct + "%";
                     }
                     color: {
                         const pct = Math.round(UPower.displayDevice.percentage * 100);
