@@ -1,0 +1,15 @@
+# Ignore everything in .config
+/*
+
+# Always track the .gitignore file itself
+!.gitignore
+
+# Un-ignore specific folders you want to track
+!kitty/
+!fish/
+!git/
+!niri/
+!quickshell/
+!nvim/
+# Optional: ignore specific noisy files inside your tracked folders
+nvim/lazy-lock.json
