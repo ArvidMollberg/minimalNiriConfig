@@ -11,5 +11,6 @@
 !niri/
 !quickshell/
 !nvim/
+!scripts/
 # Optional: ignore specific noisy files inside your tracked folders
 nvim/lazy-lock.json
