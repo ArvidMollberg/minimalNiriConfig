@@ -1,25 +1,26 @@
-vim.pack.add({
-  {
-    src = "https://github.com/nvim-neo-tree/neo-tree.nvim",
-    version = vim.version.range("3"),
-  },
-  -- required dependencies
-  "https://github.com/nvim-lua/plenary.nvim",
-  "https://github.com/MunifTanjim/nui.nvim",
-  -- optional, for file icons (requires a Nerd Font)
-  "https://github.com/nvim-tree/nvim-web-devicons",
-})
+require 'plugins.neo-tree'
+require 'plugins.lint'
+ -- [[ Colorscheme ]]
+  -- You can easily change to a different colorscheme.
+  -- Change the name of the colorscheme plugin below, and then
+  -- change the command under that to load whatever the name of that colorscheme is.
+  --
+  -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
+  vim.pack.add { 'https://github.com/folke/tokyonight.nvim' }
+  ---@diagnostic disable-next-line: missing-fields
+  require('tokyonight').setup {
+    transparent = true,
+    styles = {
+      comments = { italic = true }, -- Enable italics in comments
+      sidebars = 'transparent',      -- Makes Neo-tree transparent
+      floats = 'transparent',        -- Makes floating windows transparent
+    },
+    on_colors = function(colors)
+	    colors.comment = '#ffe091' 
+	end,
+  }
 
-
-require("neo-tree").setup({
-  filesystem = {
-    follow_current_file = { enabled = true },
-    hijack_netrw_behavior = "open_default",
-  },
-})
-
--- Toggle Neo-tree sidebar
-vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "Toggle Neo-tree" })
-
-vim.opt.termguicolors = false
-vim.cmd("colorscheme default")
+  -- Load the colorscheme here.
+  -- Like many other themes, this one has different styles, and you could load
+  -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
+  vim.cmd.colorscheme 'tokyonight-moon'
